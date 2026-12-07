@@ -54,9 +54,7 @@ const MovieDetailsPage = () => {
 
   const { city } = useSelector((state) => state.location)
 
-  const slug = slugifyMovie(movieDetails?.title)
-
-
+  const slug = slugifyMovie(movieDetails?.movie?.title)
 
   const handleBooking = () => {
     navigate(`/movies/${city?.toLowerCase()}/${slug}/showtimes/${movieId}`)
@@ -95,7 +93,7 @@ const MovieDetailsPage = () => {
           description={movieDetails?.movie.description}
         />
 
-        <BookTicketButton handleBooking={handleBooking}/>
+        <BookTicketButton handleBooking={handleBooking} />
 
         <OffersSection />
 

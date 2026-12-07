@@ -13,7 +13,7 @@ export const createMovie = async (req, res, next) => {
     next(error)
   }
 }
- 
+
 export const getMovies = async (req, res, next) => {
   try {
     const response = await movieService.getMovies(req.query)

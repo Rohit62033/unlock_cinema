@@ -42,7 +42,7 @@ const PublicRoutes = () => {
         element={<MovieShowPage />}
       />
 
-      <Route path="/movies/:city/:slug/:showId/seats" element={<SeatLayoutPage />} />
+     
 
 
       <Route path="/stream" element={<Stream />} />

@@ -64,7 +64,10 @@ const LocationDrawer = () => {
   const handleSelect = async (city) => {
     try {
 
-      await api.post("/api/location/set", { city });
+     const cityResponse = await api.post("/api/location/set", { city });
+
+     console.log(cityResponse);
+     
 
       // Persist city on frontend
       localStorage.setItem("city", city);

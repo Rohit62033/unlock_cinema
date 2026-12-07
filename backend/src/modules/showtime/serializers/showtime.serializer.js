@@ -55,6 +55,8 @@ export const serializeShowtimePage = ({
   selectedDate = null,
   timezone = DEFAULT_TIMEZONE,
 }) => {
+
+  
   const dates = serializeDates({
     startDate,
     shows,

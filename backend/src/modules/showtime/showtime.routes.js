@@ -4,7 +4,7 @@ import { getMovieShowtimes } from "./showtime.controller.js";
 const router = express.Router();
 
 router.get(
-  "/movies/:movieId/showtimes",getMovieShowtimes
+  "/movie/:movieId/showtimes",getMovieShowtimes
 )
 
-export default router
+export default router 

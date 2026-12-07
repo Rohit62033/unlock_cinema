@@ -37,6 +37,8 @@ const MovieShowPage = () => {
 
   const pageData = response?.data;
 
+console.log(pageData)
+
   useEffect(() => {
     if (
       pageData?.selectedDate &&
@@ -63,7 +65,7 @@ const MovieShowPage = () => {
   }
 
   if (!pageData) {
-    return null;
+    return <div>fkdjfnks</div>;
   }
 
   return (

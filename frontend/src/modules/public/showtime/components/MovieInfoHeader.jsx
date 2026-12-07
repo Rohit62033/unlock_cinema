@@ -1,4 +1,5 @@
 const MovieInfoHeader = ({ movie }) => {
+  
 
   return (
     <div

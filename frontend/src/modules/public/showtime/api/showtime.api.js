@@ -7,7 +7,7 @@ export const getMovieShowtimes = async ({
 }) => {
 
   const response = await api.get(
-    `/api/movies/${movieId}/showtimes`,
+    `/api/showtimes/movie/${movieId}/showtimes`,
     {
       params: {
         city,

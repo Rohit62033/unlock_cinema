@@ -19,6 +19,7 @@ export const getMovieShowtimes =
           city,
           selectedDate: date || null,
         });
+      
 
       return res.status(200).json({
         success: true,

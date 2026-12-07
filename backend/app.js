@@ -73,7 +73,7 @@ app.use("/api/casts", castRoute)
 app.use("/api/persons", personRoute)
 app.use("/api/genres", genreRoute)
 app.use("/api/profile", profileRoute);
-app.use("/api", showtimeRoutes)
+app.use("/api/showtimes", showtimeRoutes)
 
 
 
