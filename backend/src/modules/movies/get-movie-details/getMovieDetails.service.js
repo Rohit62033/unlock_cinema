@@ -108,14 +108,14 @@ export const getMovieDetails =
 
     /* CACHE STORE */
 
-    // await redisService.set(
+    await redisService.set(
 
-    //   cacheKey,
+      cacheKey,
 
-    //   response,
+      response,
 
-    //   600
-    // )
+      7000
+    )
 
     return response
   }

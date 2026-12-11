@@ -109,8 +109,6 @@ export const findMovieShowtimes = async ({
 
   const now = new Date();
 
-  
-
   const pipeline = [
     {
       $match: {

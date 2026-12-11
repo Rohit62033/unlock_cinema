@@ -71,14 +71,14 @@ export const getMovieById =
       
     ])
 
-    // await redisService.set(
+    await redisService.set(
 
-    //   cacheKey,
+      cacheKey,
 
-    //   { movie, cast, crew },
+      { movie, cast, crew },
 
-    //   300
-    // )
+      3000
+    )
 
     return {
 

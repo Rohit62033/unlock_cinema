@@ -53,6 +53,7 @@ const HomePage = () => {
   ])
 
   
+console.log("homePagr rendered");
 
   return (
     <div className='flex-1 w-full '>

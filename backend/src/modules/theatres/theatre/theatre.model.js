@@ -16,6 +16,10 @@ const theatreSchema = mongoose.Schema({
     type: Boolean,
     default: true
   },
+   isDeleted: {
+    type: Boolean,
+    default: false
+  },
   theatreLogo: {
     url: String,
     public_id: String,

@@ -8,19 +8,23 @@ import EmptyShows from "../components/EmptyShows ";
 import AvailabilityLegend from "../components/AvailabilityLegend ";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useMovieShowtimes } from "../hooks/useMovieShowtime";
+import MovieShowPageSkeleton from "../skeletons/MovieShowPageSkeleton";
 
 const MovieShowPage = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  
 
-  const navigate = useNavigate()
-
-  const { movieId,slug } = useParams();
+  const { movieId } = useParams();
 
   const { city } = useSelector(
     (state) => state.location
   );
 
+  // null means the user has not selected
+  // a different date.
   const [selectedDate, setSelectedDate] =
     useState(null);
 
@@ -37,27 +41,35 @@ const MovieShowPage = () => {
 
   const pageData = response?.data;
 
-console.log(pageData)
+  // Use the backend's default date until
+  // the user selects another date.
+  const activeDate =
+    selectedDate ?? pageData?.selectedDate;
 
-  useEffect(() => {
-    if (
-      pageData?.selectedDate &&
-      !selectedDate
-    ) {
-      setSelectedDate(pageData.selectedDate);
-    }
-  }, [
-    pageData?.selectedDate,
-    selectedDate,
-  ]);
-
-  const handleShowClick = (show) => {
-  
-    navigate( `/movies/${city}/${movieId}/${show.id}/seats`)
+  const handleDateChange = (date) => {
+    // If the user selects the default date,
+    // keep the API date parameter null.
+    setSelectedDate(
+      date === pageData?.selectedDate ? null : date
+    );
   };
 
-  if (isLoading) {
-    return <div>Loading showtimes...</div>;
+ 
+const handleShowClick = (show) => {
+  navigate(`/movies/${city}/${movieId}/${show.id}/seats`, {
+    state: {
+      backgroundLocation: {
+        pathname: location.pathname,
+        search: location.search,
+        hash: location.hash,
+      },
+    },
+  });
+};
+
+
+  if (isLoading || isFetching) {
+    return <MovieShowPageSkeleton/>;
   }
 
   if (error) {
@@ -65,8 +77,11 @@ console.log(pageData)
   }
 
   if (!pageData) {
-    return <div>fkdjfnks</div>;
+    return 
   }
+
+  console.log("movie showpage rendered");
+  
 
   return (
     <div className="min-h-screen bg-[#f5f5f5]">
@@ -77,8 +92,8 @@ console.log(pageData)
 
       <StickyHeader
         dates={pageData.dates}
-        selectedDate={pageData.selectedDate}
-        setSelectedDate={setSelectedDate}
+        selectedDate={activeDate}
+        setSelectedDate={handleDateChange}
       />
 
       <AvailabilityLegend />
@@ -91,6 +106,8 @@ console.log(pageData)
       ) : (
         <EmptyShows />
       )}
+
+      
 
     </div>
   );

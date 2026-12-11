@@ -16,6 +16,7 @@ export const tokenService = {
 
   // ================= REFRESH TOKEN =================
   generateRefreshToken(userId, role) {
+    
     return jwt.sign(
       { userId, role },
       process.env.JWT_REFRESH_SECRET,
@@ -34,8 +35,10 @@ export const tokenService = {
   // ================= VERIFY ACCESS =================
   verifyAccessToken(token) {
     try {
+      
       return jwt.verify(token, process.env.JWT_ACCESS_SECRET)
     } catch (error) {
+      
       throw new AppError(
         "Invalid or expired Session",
         HTTP_STATUS.UNAUTHORIZED,

@@ -1,31 +1,66 @@
-import { useDispatch, useSelector } from "react-redux";
-import { Navigate, Outlet } from "react-router-dom";
-
 
 import { useEffect } from "react";
-import {  useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate, Outlet } from "react-router-dom";
+
 import { openAuthModal } from "@/store/uiSlice";
 
 const ProtectedRoute = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const location = useLocation();
 
-  const { isAuthenticated, loading } = useSelector(
+  const { isAuthenticated, checkingAuth } = useSelector(
     (state) => state.auth
   );
 
   useEffect(() => {
-    if (!loading && !isAuthenticated) {
-      dispatch(openAuthModal());
+    if (checkingAuth || isAuthenticated) {
+      return;
     }
+
+    // Preserve the originally requested protected route.
+    const returnTo = {
+      pathname: location.pathname,
+      search: location.search,
+      hash: location.hash,
+    };
+
+    // Original public page, if the user navigated
+    // to the protected route from within the application.
+    const backgroundLocation = location.state?.backgroundLocation;
+
+    // Fallback for direct URL access.
+    const destination = backgroundLocation || {
+      pathname: "/",
+      search: "",
+      hash: "",
+    };
+
+    // Open authentication modal.
+    dispatch(openAuthModal());
+
+    // Return to the original public page.
+    // Keep the protected destination in navigation state.
+    navigate(
+      `${destination.pathname}${destination.search || ""}${destination.hash || ""}`,
+      {
+        replace: true,
+        state: {
+          returnTo,
+        },
+      }
+    );
   }, [
-    loading,
+    checkingAuth,
     isAuthenticated,
+    location,
+    navigate,
     dispatch,
-    location.pathname,
   ]);
 
-  if (loading) {
+  // Wait until authentication status is determined.
+  if (checkingAuth) {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="text-slate-600">
@@ -35,26 +70,9 @@ const ProtectedRoute = () => {
     );
   }
 
+  // Never render protected content for unauthenticated users.
   if (!isAuthenticated) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4 text-center">
-        <h1 className="text-xl font-semibold">
-          Sign in to continue
-        </h1>
-
-        <p className="text-slate-600">
-          Please sign in to access this page.
-        </p>
-
-        <button
-          type="button"
-          onClick={() => dispatch(openAuthModal())}
-          className="rounded-lg bg-red-600 px-5 py-2.5  font-medium text-white hover:bg-red-700"
-        >
-          Sign in
-        </button>
-      </div>
-    );
+    return null;
   }
 
   return <Outlet />;
@@ -64,8 +82,19 @@ export default ProtectedRoute;
 
 
 
-
-
+  // return (
+  //     <Navigate
+  //       to={previousPath}
+  //       replace
+  //       state={{
+  //         returnTo: {
+  //           pathname: location.pathname,
+  //           search: location.search,
+  //           hash: location.hash,
+  //         },
+  //       }}
+  //     />
+  //   );
 
 
 

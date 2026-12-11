@@ -2,7 +2,7 @@ import React from 'react'
 
 const EmptyShows  = () => {
   return (
-    <div>EmptyShows </div>
+    <div>Show available currently </div>
   )
 }
 

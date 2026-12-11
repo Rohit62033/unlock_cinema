@@ -2,6 +2,7 @@ import { Theatre } from "./theatre.model.js"
 import { AppError } from '../../../errors/AppErrors.js'
 import { HTTP_STATUS } from '../../../constants/httpStatus.js'
 import { ERROR_CODES } from '../../../errors/errorCodes.js'
+import mongoose from "mongoose"
 
 export const theatreRepository = {
 
@@ -56,21 +57,59 @@ export const theatreRepository = {
     }
   },
 
+
   async toggleTheatreStatus(id) {
     try {
-      return await Theatre.findByIdAndUpdate(id,
+      return await Theatre.findOneAndUpdate(
+        {
+          _id: id,
+          isDeleted: false,
+        },
         [
-          { $set: { isActive: { $not: "$isActive" } } }
-        ], { new: true }
-      )
+          {
+            $set: {
+              isActive: {
+                $not: ["$isActive"],
+              },
+            },
+          },
+        ],
+        {
+          new: true,
+        }
+      );
+
     } catch (error) {
-      AppError(
+      throw new AppError(
         "Failed to update theatre status",
-        HTTP_STATUS.CONFLICT,
+        HTTP_STATUS.INTERNAL_SERVER_ERROR,
         ERROR_CODES.DATABASE_ERROR
-      )
+      );
     }
-  },
+  }
+  ,
+
+
+  async findActiveTheatre(theatreId, session) {
+    try {
+      return await Theatre.findOne({
+        _id: new mongoose.Types.ObjectId(theatreId),
+        isActive: true,
+        isDeleted: false,
+      }).populate({
+        path: "city",
+        select: "name",
+      }).session(session);
+
+    } catch (error) {
+      throw new AppError(
+        "Failed to validate theatre",
+        HTTP_STATUS.INTERNAL_SERVER_ERROR,
+        ERROR_CODES.DATABASE_ERROR
+      );
+    }
+  }
+
 
 
 }

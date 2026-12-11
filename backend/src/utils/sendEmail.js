@@ -1,31 +1,54 @@
-import nodemailer from 'nodemailer'
+
+import nodemailer from "nodemailer";
+
+// Create transporter only once
+const transporter = nodemailer.createTransport({
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
+
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 const sendOtpEmail = async (email, otp) => {
+  try {
+    const mailConfiguration = {
+      from: `"Unlock Cinema" <${process.env.EMAIL_USER}>`,
+      to: email,
+      subject: "OTP Verification - Unlock Cinema",
 
-  const transporter = nodemailer.createTransport({
+      html: `
+        <div>
+          <h2>Unlock Cinema</h2>
+          <p>Your verification OTP is:</p>
+          <h1>${otp}</h1>
+          <p>This OTP expires in 10 minutes.</p>
+          <p>Do not share this OTP with anyone.</p>
+        </div>
+      `,
+    };
 
-    host: "smtp.gmail.com",
-    secure: true,
-    port: 465,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS
-    }
-  })
+    const info = await transporter.sendMail(
+      mailConfiguration
+    );
 
-  const mailConfiguration = {
-    from: process.env.EMAIL_USER,
-    to: email,
-    subject: "OTP verification",
-    html: `<p> Your otp for verification is <b>${otp}</b>. Expires in 10 minutes.</p>`
+    console.log("OTP email sent:", info.messageId);
+
+    return info;
+
+  } catch (error) {
+    console.error("OTP email failed:", {
+      message: error.message,
+      code: error.code,
+      responseCode: error.responseCode,
+      command: error.command,
+    });
+
+    throw error;
   }
-
-  await transporter.sendMail(mailConfiguration, (error, info) => {
-    if (error) throw new Error(error)
-
-    console.log("otp sent successfully")
-  })
-
-}
+};
 
 export default sendOtpEmail;

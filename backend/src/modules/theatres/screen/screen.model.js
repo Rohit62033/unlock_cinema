@@ -1,20 +1,28 @@
 import mongoose from "mongoose"
 
 const screenSchema = new mongoose.Schema({
-  theatre:{
-    type:mongoose.Schema.Types.ObjectId,
-    ref:"Theatre"
+  theatre: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Theatre"
   },
-  name:{
-    type:String
+  name: {
+    type: String
   },
-  totalSeats:{
-    type:Number
+  totalSeats: {
+    type: Number
   },
-  seatLayout:{
-    type:mongoose.Types.ObjectId,
-    ref:"SeatLayout"
+  isActive: {
+    type: Boolean,
+    default: true
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false
+  },
+  seatLayout: {
+    type: mongoose.Types.ObjectId,
+    ref: "SeatLayout"
   }
-},{timestamps:true})
+}, { timestamps: true })
 
-export const Screen = mongoose.model("Screen",screenSchema) 
+export const Screen = mongoose.model("Screen", screenSchema) 

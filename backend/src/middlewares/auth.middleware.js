@@ -6,8 +6,6 @@ import { tokenService } from '../modules/auth/utils/TokenService.js'
 export const protect = async (req, res, next) => {
   const token = req.cookies.accessToken
 
-  
-
   if (!token) throw errorFactory.auth.unauthorized()
 
   try {

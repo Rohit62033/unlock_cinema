@@ -64,7 +64,7 @@ const SeatLayoutPage = () => {
     /*
      * The seat selection UI is ready.
      *
-     * Next, send these ShowSeat IDs to your backend's
+     * Next, I have to send these ShowSeat IDs to my backend's
      * lock endpoint. Do not create a booking directly
      * from this client-side selection.
      *

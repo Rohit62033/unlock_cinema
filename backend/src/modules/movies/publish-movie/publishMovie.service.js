@@ -4,7 +4,7 @@ import { redisService }
   from '../../../utils/redisService.js'
 
 import {
-  invalidateMovieCaches
+  invalidateShowCaches
 }
   from '../shared/movie.cache.js'
 import { AppError } from '../../../errors/AppErrors.js'
@@ -52,7 +52,7 @@ export const publishMovie =
 
     /* CACHE INVALIDATION */
 
-    await invalidateMovieCaches(
+    await invalidateShowCaches(
 
       redisService,
 

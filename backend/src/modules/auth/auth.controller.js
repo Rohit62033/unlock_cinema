@@ -20,7 +20,7 @@ export const register = async (req, res, next) => {
   } catch (error) {
     next(error)
   }
-}
+} 
 
 export const verifyOtp = async (req, res, next) => {
   try {
@@ -133,8 +133,11 @@ export const logoutAll = async (req, res, next) => {
 export const getMe = async (req, res, next) => {
 
   try {
-
+   
     const user = await getMeService(req.user)
+
+     res.setAuthCookies
+    
 
     res.status(HTTP_STATUS.OK).json({
       success: true,

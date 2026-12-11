@@ -1,69 +1,90 @@
 export const movieCacheKeys = {
-
+  // Static movie information
   details: (movieId) =>
     `movie:${movieId}:details`,
 
+  // Admin movie editing information
+  editDetails: (movieId) =>
+    `movie:${movieId}:edit`,
+
+  // City-specific movie listings
   listing: ({
     city,
     language,
     genre,
     page,
-    limit
+    limit,
   }) =>
     [
-      'movies',
-
-      city || '',
-
-      language || '',
-
-      genre || '',
-
+      "movies",
+      "listing",
+      city?.toLowerCase().trim() || "",
+      language || "all",
+      genre || "all",
       page,
+      limit,
+    ].join(":"),
 
-      limit
-    ].join(':'),
+  // City-specific search
+  search: (city, query) =>
+       `movies:search:${city.toLowerCase().trim()}:${query}`,
 
-  search: (query) =>
-    `search:${query}`,
+  // City-specific trending movies
+   trending: (city) =>
+    `movies:trending:${city.toLowerCase().trim()}`,
 
-  details: (movieId) =>
-  `movie:${movieId}:details`,
+  // Movie availability in a particular city
+  availability: (movieId, city) =>
+     `movie:${movieId}:availability:${city.toLowerCase().trim()}`,
+};
 
-  trending: () =>
-  'movies:trending',
+export const invalidateShowCaches = async ({
+  redisService,
+  movieId,
+  cityName,
+}) => {
 
-  editDetails: (movieId) =>
-  `movie:${movieId}:edit`,
-}
+  const city = cityName.toLowerCase().trim();
 
+  await Promise.all([
 
-export const invalidateMovieCaches =
-  async (
-    redisService,
-    movieId
-  ) => {
+    redisService.deletePattern(
+      `movies:listing:${city}:*`
+    ),
 
-    await Promise.all([
+    redisService.deletePattern(
+      `movies:search:${city}:*`
+    ),
 
-      redisService.del(
-        movieCacheKeys.details(
-          movieId
-        )
-      ),
+    redisService.del(
+      movieCacheKeys.trending(city)
+    ),
 
-      redisService.del(
-        movieCacheKeys.editDetails(
-          movieId
-        )
-      ),
+    redisService.del(
+      movieCacheKeys.availability(
+        movieId,
+        city
+      )
+    ),
 
-      redisService.deletePattern(
-        'movies:*'
-      ),
+  ]);
 
-      redisService.deletePattern(
-        'movies:search:*'
-      ),
-    ])
-  }
+  console.log("show cache invalidation successfully performed");
+  
+};
+/*
+Operation	     Caches to invalidate
+
+Create movie	  Movie listings, search, trending
+
+Update movie	 Movie details, edit details, listings, search
+
+Delete movie	Details, edit details, listings, search, trending
+
+Create show	Listings, search, trending for that city; movie availability
+
+Update show	Old and new city availability if city changes
+
+Delete show	Listings, search, trending for affected city; movie availability
+
+*/

@@ -48,10 +48,10 @@ export const getMovieShowtimes = async ({
   });
 
   // 4. Try fetching from Redis
-  let cachedShowtimes;
+  let cachedShowtimes;  
 
   try {
-    // cachedShowtimes = await redisService.get(cacheKey);
+    cachedShowtimes = await redisService.get(cacheKey);
     console.log("cached get");
     
   } catch (error) {
@@ -62,7 +62,7 @@ export const getMovieShowtimes = async ({
   if (cachedShowtimes) {
     console.log("cached matched");
     
-    // return cachedShowtimes;
+    return cachedShowtimes;
   }
 
   // 6. Fetch movie from MongoDB
@@ -92,11 +92,11 @@ export const getMovieShowtimes = async ({
 
   // 9. Store response in Redis
   try {
-    // await redisService.set(
-    //   cacheKey,
-    //   response,
-    //   120
-    // );
+    await redisService.set(
+      cacheKey,
+      response,
+      120
+    );
 
     console.log("cached set ");
     

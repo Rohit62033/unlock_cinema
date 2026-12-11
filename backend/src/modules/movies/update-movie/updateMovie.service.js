@@ -7,7 +7,7 @@ import { redisService }
   from '../../../utils/redisService.js'
 
 import {
-  invalidateMovieCaches
+  invalidateShowCaches
 }
   from '../shared/movie.cache.js'
 import { HTTP_STATUS } from '../../../constants/httpStatus.js'
@@ -102,7 +102,7 @@ export const updateMovie =
 
     /* CACHE INVALIDATION */
 
-    await invalidateMovieCaches(
+    await invalidateShowCaches(
 
       redisService,
 

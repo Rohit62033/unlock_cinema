@@ -42,7 +42,11 @@ const showSchema = new mongoose.Schema({
     type: String,
     enum: ["SCHEDULED", "CANCELLED", "COMPLETED"],
     default: "SCHEDULED"
-  }
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false
+  },
 
 }, { timestamps: true })
 

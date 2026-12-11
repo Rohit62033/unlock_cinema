@@ -1,5 +1,7 @@
 import { movieRepository } from '../movie.repo.js'
 
+import { theatreRepository } from '../../theatres/theatre/theatre.repo.js'
+
 import { redisService }
   from '../../../utils/redisService.js'
 
@@ -51,8 +53,6 @@ export const getMovies =
         limit,
 
       })
-
-
 
 
     /* CACHE CHECK */
@@ -127,14 +127,14 @@ export const getMovies =
 
     /* STORE CACHE */
 
-    // await redisService.set(
+    await redisService.set(
 
-    //   cacheKey,
+      cacheKey,
 
-    //   response,
+      response,
 
-    //   600
-    // )
+      600
+    )
 
     return response
   }

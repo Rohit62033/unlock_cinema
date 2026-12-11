@@ -1,36 +1,38 @@
-export const setAuthCookies = (res, accessToken, refreshToken) => {
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const authCookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "lax",
+};
+
+export const setAuthCookies = (
+  res,
+  accessToken,
+  refreshToken
+) => {
   res.cookie("accessToken", accessToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: "none",
-    maxAge: 300000 * 60 * 1000 // 30 min
+    ...authCookieOptions,
+    maxAge: 15 * 60 * 100000, // 1500 minutes
   });
 
   res.cookie("refreshToken", refreshToken, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: "none",
-    maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    ...authCookieOptions,
+    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
   });
 };
 
 export const clearAuthCookies = (res) => {
-
-  const cookieOptions = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: "none",
-  };
-
-  res.clearCookie("accessToken", cookieOptions);
-  res.clearCookie("refreshToken", cookieOptions);
+  res.clearCookie("accessToken", authCookieOptions);
+  res.clearCookie("refreshToken", authCookieOptions);
 };
 
 export const setCityCookie = (res, city) => {
   res.cookie("city", city, {
     httpOnly: false,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProduction,
     sameSite: "lax",
-    maxAge: 1000 * 60 * 60 * 24 * 365
+    maxAge: 365 * 24 * 60 * 60 * 1000,
   });
-}
+};
